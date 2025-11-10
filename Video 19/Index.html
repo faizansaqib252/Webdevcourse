@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fonts</title>
+</head>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Fascinate&display=swap');
+
+    h1 {
+        font-family: "Fascinate", system-ui;
+        font-weight: 400;
+        font-style: normal;
+    }
+
+    p {
+        text-decoration: underline;
+        text-decoration-color: black;
+        text-decoration-thickness: 2px;
+        text-underline-offset: 10px;
+        font-size: 30px;
+    }
+
+    p1 {
+        font-size: 40px;
+    }
+
+    p2 {
+        font-size: 30px;
+    }
+
+    p3 {
+        font-size: 20px;
+    }
+
+    p4 {
+        font-size: 10px;
+    }
+
+    Span1,
+    Span2,
+    span3,
+    span4 {
+        display: inline-block;
+        vertical-align: top;
+        margin-right: 100px; 
+        }
+        /* spacing between them */
+        span3 {
+        display: inline-flex;
+        gap: 12px;
+        align-items: bottom;
+    }
+.rectangle,
+    .rectangle2,
+    .rectangle3,
+    .rectangle4,
+    .rectangle5,
+    .rectangle6 {
+        display: inline-block;
+        width: 75px;
+        height: 130px;
+        margin: 0;
+    }
+
+    .rectangle  { background-color: black; }
+    .rectangle2 { background-color: red; }
+    .rectangle3 { background-color: green; }
+    .rectangle4 { background-color: blue; }
+    /* example additional colors */
+    .rectangle5 { background-color: orange; }
+    .rectangle6 { background-color: purple; }
+</style>
+
+<body>
+    <H1>Branding Kit</H1>
+    <Span1>
+        <p>Typography</p>
+        <div>
+            <p1>Heading1</p1>
+        </div>
+        <div>
+            <p2>Sub H</p2>
+        </div>
+        <div>
+            <p3>Notes</p3>
+        </div>
+        <div>
+            <p4>Caption</p4>
+        </div>
+    </Span1>
+    <Span2>
+        <p>Spacing</p>
+        <div>
+            <p1>Letter Spacing</p1>
+        </div>
+        <div>
+            <p2>Line Hieght</p2>
+        </div>
+        <div>orking
+            <p3>Line Margin</p3>
+        </div>
+        <div>
+            <p4>Letter Margin</p4>
+        </div>
+    </Span2>
+    <span4><p>
+            Color
+        </p></span4>
+    <span3>
+        <span class="rectangle" ><div class="rectangle"> </div></span>
+        <span class="rectangle2"><div class="rectangle2"> </div></span>
+        <span class="rectangle3"><div class="rectangle3"> </div></span>
+        <span class="rectangle4"><div class="rectangle4"> </div></span>
+    </span3>
+</body>
+</html>

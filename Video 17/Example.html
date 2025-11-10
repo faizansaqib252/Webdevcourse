@@ -1,0 +1,34 @@
+<!-- ...existing code... -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Example</title>
+    <style>
+        span {
+            color: purple;
+            font-size: 100px;
+            display: inline-block; /* ensure pseudo-element aligns properly */
+        }
+        /* hide original text on hover and show pseudo-element text instead */
+        span:hover {
+            color: transparent;
+        }
+        span::after {
+            content: "";
+        }
+        span:hover::after {
+            content: "Hovered!";
+            color: red;
+            font: inherit; /* match font-size and family */
+        }
+    </style>
+</head>
+<body>
+    <span>
+        -_=
+    </span>
+</body>
+</html>
+<!-- ...existing code... -->

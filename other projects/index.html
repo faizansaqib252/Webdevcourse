@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dubai Visa Services</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <h1>Dubai Visa Services</h1>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Apply</a>
+    </nav>
+  </header>
+
+  <section id="home" class="hero">
+    <h2>Your Trusted Partner for Global Visa Solutions</h2>
+    <p>Fast, secure and reliable visa processing from Dubai to the world.</p>
+    <a href="#contact" class="btn">Apply Now</a>
+  </section>
+
+  <section id="services" class="section">
+    <h2>Our Services</h2>
+    <div class="grid">
+      <div class="card">Tourist Visa</div>
+      <div class="card">Business Visa</div>
+      <div class="card">Work Visa</div>
+      <div class="card">Residency Visa</div>
+    </div>
+  </section>
+
+  <section id="contact" class="section">
+    <h2>Visa Application Form</h2>
+    <form id="visa-form">
+      <input type="text" name="name" placeholder="Full Name" required>
+      <input type="email" name="email" placeholder="Email" required>
+      <input type="text" name="phone" placeholder="Phone Number" required>
+      <input type="text" name="nationality" placeholder="Nationality" required>
+      <input type="text" name="passport" placeholder="Passport Number" required>
+      <select name="visaType" required>
+        <option value="">Select Visa Type</option>
+        <option>Tourist</option>
+        <option>Business</option>
+        <option>Work</option>
+        <option>Residency</option>
+      </select>
+      <textarea name="message" placeholder="Additional details"></textarea>
+      <button type="submit" class="btn">Submit Application</button>
+    </form>
+    <p id="status"></p>
+  </section>
+
+  <footer class="footer">
+    <p>© 2025 Dubai Visa Services</p>
+  </footer>
+</body>
+</html>

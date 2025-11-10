@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image on Right</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+    }
+
+    main {
+      display: flex;
+      align-items: center;
+    }
+
+    .text {
+      flex: 1;  /* text takes left space */
+    }
+
+    .image {
+      margin-left: auto; /* pushes image to far right */
+    }
+
+    img {
+      height: 300px;
+      border: 2px solid red; /* just to see its box */
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="text">
+      <h1>Faizan Saqib</h1>
+      <h2>UX Designer</h2>
+    </div>
+    <div class="image">
+      <img src="Untitled design(22).png" alt="Profile">
+    </div>
+  </main>
+</body>
+</html>

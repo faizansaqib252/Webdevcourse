@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Hand Debug</title>
+</head>
+<body>
+  <video id="video" autoplay playsinline style="width:640px;height:480px;border:1px solid red;"></video>
+  <pre id="debug">Starting...</pre>
+  
+
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4/hands.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+
+  <script>
+    const debug = document.getElementById("debug");
+    const video = document.getElementById("video");
+
+    const hands = new Hands({
+      locateFile: (file) =>
+        `https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4/${file}`,
+    });
+
+    hands.setOptions({
+      maxNumHands: 1,
+      modelComplexity: 1,
+      minDetectionConfidence: 0.6,
+      minTrackingConfidence: 0.6,
+    });
+
+    hands.onResults((results) => {
+      if (results.multiHandLandmarks && results.multiHandLandmarks.length > 0) {
+        debug.innerText = "✅ Hand detected!";
+      } else {
+        debug.innerText = "❌ No hand detected";
+      }
+    });
+
+    const camera = new Camera(video, {
+      onFrame: async () => {
+        await hands.send({ image: video });
+      },
+      width: 640,
+      height: 480,
+    });
+
+    camera
+      .start()
+      .then(() => {
+        debug.innerText = "🎥 Camera started — show your hand!";
+      })
+      .catch((err) => {
+        debug.innerText = "⚠️ Camera error: " + err;
+      });
+  </script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+header{
+    background-color: white;
+    color: black
+}
+subtext{
+    background-color: #000000;
+    color: white;
+    font-size: smaller;
+}
+image{
+    border-image: auto;
+    shape-image-threshold: calc(39);
+    
+}

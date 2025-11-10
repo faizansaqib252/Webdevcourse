@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head> 
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faizan | Code Breakers</title>
+    <link rel="stylesheet" href="practice.css">
+</head>
+<header>
+    <h1> MY Practice </h1>
+    <img src="Practiceimage.jpg">
+    <subtext>
+    I have made this for practice only
+    </subtext>
+</header>

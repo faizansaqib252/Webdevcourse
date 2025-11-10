@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Session Timeout</title>
+  <style>
+    #timeoutModal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.6);
+      justify-content: center;
+      align-items: center;
+    }
+    .modal-content {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <h2>Dashboard</h2>
+
+  <div id="timeoutModal">
+    <div class="modal-content">
+      <p>Your session will expire in <span id="countdown">60</span> seconds.</p>
+      <button id="stayLoggedIn">Stay Logged In</button>
+    </div>
+  </div>
+
+  <script>
+    let sessionTimeout = 5 * 60 * 1000; // 5 minutes
+    let warningTime = 1 * 60 * 1000; // show warning 1 min before
+    let warningTimer, logoutTimer, countdownInterval;
+
+    function resetTimers() {
+      clearTimeout(warningTimer);
+      clearTimeout(logoutTimer);
+      clearInterval(countdownInterval);
+      document.getElementById('timeoutModal').style.display = 'none';
+
+      warningTimer = setTimeout(showWarning, sessionTimeout - warningTime);
+      logoutTimer = setTimeout(logoutUser, sessionTimeout);
+    }
+
+    function showWarning() {
+      let countdown = warningTime / 1000;
+      document.getElementById('countdown').innerText = countdown;
+      document.getElementById('timeoutModal').style.display = 'flex';
+
+      countdownInterval = setInterval(() => {
+        countdown--;
+        document.getElementById('countdown').innerText = countdown;
+        if (countdown <= 0) clearInterval(countdownInterval);
+      }, 1000);
+    }
+
+    function logoutUser() {
+      alert("Session expired. Redirecting to login.");
+      window.location.href = "/login"; // replace with your logout route
+    }
+
+    document.getElementById('stayLoggedIn').addEventListener('click', resetTimers);
+
+    // Detect activity
+    ["mousemove", "keydown", "click"].forEach(evt => 
+      document.addEventListener(evt, resetTimers)
+    );
+
+    resetTimers(); // start timers
+  </script>
+</body>
+</html>

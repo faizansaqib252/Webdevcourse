@@ -1,0 +1,20 @@
+h1{
+    color: cornflowerblue;
+    text-align: center;
+    background-color: aliceblue;
+    border: 1px solid black;
+    border-radius: 25px;
+     animation: float 2s ease-in-out infinite;
+}
+
+@keyframes float {
+    0% {
+        transform: translatey(0);
+    }
+    50% {
+        transform: translatey(-10px);
+    }
+    100% {
+        transform: translatey(0);
+    }
+}

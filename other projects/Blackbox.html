@@ -1,0 +1,1551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BlackBox Game Hub - 10 Amazing Games</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: white;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .game-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .game-card {
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .game-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.2);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .game-card h3 {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            margin: 10px;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .back-btn {
+            background: linear-gradient(45deg, #74b9ff, #0984e3);
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1000;
+        }
+
+        .game-area {
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .score {
+            text-align: center;
+            font-size: 1.2em;
+            margin-bottom: 20px;
+        }
+
+        /* Snake Game Styles */
+        #snakeCanvas {
+            border: 2px solid white;
+            background: rgba(0,0,0,0.3);
+            display: block;
+            margin: 0 auto;
+        }
+
+        /* Tic Tac Toe Styles */
+        .tic-tac-toe-board {
+            display: grid;
+            grid-template-columns: repeat(3, 100px);
+            grid-gap: 5px;
+            justify-content: center;
+            margin: 20px auto;
+        }
+
+        .tic-cell {
+            width: 100px;
+            height: 100px;
+            background: rgba(255,255,255,0.2);
+            border: none;
+            font-size: 2em;
+            color: white;
+            cursor: pointer;
+            border-radius: 10px;
+        }
+
+        .tic-cell:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        /* Memory Game Styles */
+        .memory-board {
+            display: grid;
+            grid-template-columns: repeat(4, 80px);
+            grid-gap: 10px;
+            justify-content: center;
+            margin: 20px auto;
+        }
+
+        .memory-card {
+            width: 80px;
+            height: 80px;
+            background: rgba(255,255,255,0.2);
+            border: none;
+            border-radius: 10px;
+            font-size: 1.5em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .memory-card.flipped {
+            background: rgba(255,255,255,0.8);
+            color: #333;
+        }
+
+        /* Rock Paper Scissors Styles */
+        .rps-choices {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .rps-btn {
+            width: 100px;
+            height: 100px;
+            font-size: 2em;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            cursor: pointer;
+        }
+
+        .rps-btn:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        /* Number Guess Styles */
+        .guess-input {
+            padding: 10px;
+            font-size: 1.2em;
+            border: none;
+            border-radius: 10px;
+            margin: 10px;
+            text-align: center;
+            background: rgba(255,255,255,0.2);
+            color: white;
+        }
+
+        .guess-input::placeholder {
+            color: rgba(255,255,255,0.7);
+        }
+
+        /* Simon Says Styles */
+        .simon-board {
+            display: grid;
+            grid-template-columns: repeat(2, 150px);
+            grid-gap: 10px;
+            justify-content: center;
+            margin: 20px auto;
+        }
+
+        .simon-btn {
+            width: 150px;
+            height: 150px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .simon-red { background: #ff4757; }
+        .simon-blue { background: #3742fa; }
+        .simon-green { background: #2ed573; }
+        .simon-yellow { background: #ffa502; }
+
+        .simon-btn.active {
+            filter: brightness(1.5);
+            transform: scale(0.95);
+        }
+
+        /* Breakout Styles */
+        #breakoutCanvas {
+            border: 2px solid white;
+            background: rgba(0,0,0,0.3);
+            display: block;
+            margin: 0 auto;
+        }
+
+        /* Flappy Bird Styles */
+        #flappyCanvas {
+            border: 2px solid white;
+            background: linear-gradient(to bottom, #87CEEB, #98FB98);
+            display: block;
+            margin: 0 auto;
+        }
+
+        /* 2048 Styles */
+        .game-2048 {
+            display: grid;
+            grid-template-columns: repeat(4, 80px);
+            grid-gap: 10px;
+            justify-content: center;
+            margin: 20px auto;
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 15px;
+        }
+
+        .tile-2048 {
+            width: 80px;
+            height: 80px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2em;
+            font-weight: bold;
+            transition: all 0.2s ease;
+        }
+
+        /* Whack-a-Mole Styles */
+        .mole-board {
+            display: grid;
+            grid-template-columns: repeat(3, 100px);
+            grid-gap: 10px;
+            justify-content: center;
+            margin: 20px auto;
+        }
+
+        .mole-hole {
+            width: 100px;
+            height: 100px;
+            background: rgba(139, 69, 19, 0.8);
+            border-radius: 50%;
+            position: relative;
+            cursor: pointer;
+            border: 3px solid #8B4513;
+        }
+
+        .mole {
+            width: 80px;
+            height: 80px;
+            background: #8B4513;
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            display: none;
+            border: 2px solid #654321;
+        }
+
+        .mole.show {
+            display: block;
+            animation: popUp 0.3s ease;
+        }
+
+        @keyframes popUp {
+            0% { transform: translate(-50%, -50%) scale(0); }
+            100% { transform: translate(-50%, -50%) scale(1); }
+        }
+
+        .controls {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .game-info {
+            text-align: center;
+            margin: 20px 0;
+            font-size: 1.1em;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .game-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .simon-board {
+                grid-template-columns: repeat(2, 120px);
+            }
+            
+            .simon-btn {
+                width: 120px;
+                height: 120px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Main Menu -->
+    <div id="menu" class="page active">
+        <div class="container">
+            <div class="header">
+                <h1>🎮 BlackBox Game Hub</h1>
+                <p>Choose from 10 amazing games!</p>
+            </div>
+            
+            <div class="game-grid">
+                <div class="game-card" onclick="showGame('snake')">
+                    <h3>🐍 Snake Game</h3>
+                    <p>Classic snake game with smooth controls</p>
+                </div>
+                
+                <div class="game-card" onclick="showGame('tictactoe')">
+                    <h3>⭕ Tic Tac Toe</h3>
+                    <p>Play against the computer</p>
+                </div>
+                
+                <div class="game-card" onclick="showGame('memory')">
+                    <h3>🧠 Memory Game</h3>
+                    <p>Match the pairs and test your memory</p>
+                </div>
+                
+                <div class="game-card" onclick="showGame('rps')">
+                    <h3>✂️ Rock Paper Scissors</h3>
+                    <p>Classic game against computer</p>
+                </div>
+                
+                <div class="game-card" onclick="showGame('guess')">
+                    <h3>🔢 Guess the Number</h3>
+                    <p>Can you guess the secret number?</p>
+                </div>
+                
+                <div class="game-card" onclick="showGame('simon')">
+                    <h3>🎵 Simon Says</h3>
+                    <p>Follow the pattern and test your memory</p>
+                </div>
+                
+                <div class="game-card" onclick="showGame('breakout')">
+                    <h3>🧱 Breakout</h3>
+                    <p>Break all the bricks with the ball</p>
+                </div>
+                
+                <div class="game-card" onclick="showGame('flappy')">
+                    <h3>🐦 Flappy Bird</h3>
+                    <p>Navigate through the pipes</p>
+                </div>
+                
+                <div class="game-card" onclick="showGame('2048')">
+                    <h3>🔢 2048</h3>
+                    <p>Combine tiles to reach 2048</p>
+                </div>
+                
+                <div class="game-card" onclick="showGame('whack')">
+                    <h3>🔨 Whack-a-Mole</h3>
+                    <p>Hit the moles as fast as you can</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Snake Game -->
+    <div id="snake" class="page">
+        <button class="btn back-btn" onclick="showMenu()">← Back to Menu</button>
+        <div class="container">
+            <div class="header">
+                <h1>🐍 Snake Game</h1>
+                <div class="score">Score: <span id="snakeScore">0</span></div>
+            </div>
+            <div class="game-area">
+                <canvas id="snakeCanvas" width="400" height="400"></canvas>
+                <div class="controls">
+                    <p>Use arrow keys to control the snake</p>
+                    <button class="btn" onclick="startSnake()">Start Game</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tic Tac Toe -->
+    <div id="tictactoe" class="page">
+        <button class="btn back-btn" onclick="showMenu()">← Back to Menu</button>
+        <div class="container">
+            <div class="header">
+                <h1>⭕ Tic Tac Toe</h1>
+                <div class="score">Player: X | Computer: O</div>
+            </div>
+            <div class="game-area">
+                <div class="tic-tac-toe-board" id="ticBoard">
+                    <button class="tic-cell" onclick="ticMove(0)"></button>
+                    <button class="tic-cell" onclick="ticMove(1)"></button>
+                    <button class="tic-cell" onclick="ticMove(2)"></button>
+                    <button class="tic-cell" onclick="ticMove(3)"></button>
+                    <button class="tic-cell" onclick="ticMove(4)"></button>
+                    <button class="tic-cell" onclick="ticMove(5)"></button>
+                    <button class="tic-cell" onclick="ticMove(6)"></button>
+                    <button class="tic-cell" onclick="ticMove(7)"></button>
+                    <button class="tic-cell" onclick="ticMove(8)"></button>
+                </div>
+                <div class="controls">
+                    <div id="ticStatus">Your turn! Click a cell.</div>
+                    <button class="btn" onclick="resetTicTacToe()">New Game</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Memory Game -->
+    <div id="memory" class="page">
+        <button class="btn back-btn" onclick="showMenu()">← Back to Menu</button>
+        <div class="container">
+            <div class="header">
+                <h1>🧠 Memory Game</h1>
+                <div class="score">Moves: <span id="memoryMoves">0</span> | Pairs: <span id="memoryPairs">0</span>/8</div>
+            </div>
+            <div class="game-area">
+                <div class="memory-board" id="memoryBoard"></div>
+                <div class="controls">
+                    <button class="btn" onclick="startMemory()">New Game</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rock Paper Scissors -->
+    <div id="rps" class="page">
+        <button class="btn back-btn" onclick="showMenu()">← Back to Menu</button>
+        <div class="container">
+            <div class="header">
+                <h1>✂️ Rock Paper Scissors</h1>
+                <div class="score">You: <span id="playerScore">0</span> | Computer: <span id="computerScore">0</span></div>
+            </div>
+            <div class="game-area">
+                <div class="rps-choices">
+                    <button class="rps-btn" onclick="playRPS('rock')">🪨</button>
+                    <button class="rps-btn" onclick="playRPS('paper')">📄</button>
+                    <button class="rps-btn" onclick="playRPS('scissors')">✂️</button>
+                </div>
+                <div id="rpsResult" class="game-info">Choose your move!</div>
+                <div class="controls">
+                    <button class="btn" onclick="resetRPS()">Reset Score</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Guess the Number -->
+    <div id="guess" class="page">
+        <button class="btn back-btn" onclick="showMenu()">← Back to Menu</button>
+        <div class="container">
+            <div class="header">
+                <h1>🔢 Guess the Number</h1>
+                <div class="score">Attempts: <span id="guessAttempts">0</span></div>
+            </div>
+            <div class="game-area">
+                <div class="game-info">I'm thinking of a number between 1 and 100</div>
+                <div class="controls">
+                    <input type="number" id="guessInput" class="guess-input" placeholder="Enter your guess" min="1" max="100">
+                    <button class="btn" onclick="makeGuess()">Guess</button>
+                    <button class="btn" onclick="newGuessGame()">New Game</button>
+                </div>
+                <div id="guessResult" class="game-info"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Simon Says -->
+    <div id="simon" class="page">
+        <button class="btn back-btn" onclick="showMenu()">← Back to Menu</button>
+        <div class="container">
+            <div class="header">
+                <h1>🎵 Simon Says</h1>
+                <div class="score">Level: <span id="simonLevel">0</span></div>
+            </div>
+            <div class="game-area">
+                <div class="simon-board">
+                    <button class="simon-btn simon-red" onclick="simonClick(0)"></button>
+                    <button class="simon-btn simon-blue" onclick="simonClick(1)"></button>
+                    <button class="simon-btn simon-green" onclick="simonClick(2)"></button>
+                    <button class="simon-btn simon-yellow" onclick="simonClick(3)"></button>
+                </div>
+                <div class="controls">
+                    <button class="btn" onclick="startSimon()">Start Game</button>
+                    <div id="simonStatus" class="game-info">Click Start to begin!</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Breakout -->
+    <div id="breakout" class="page">
+        <button class="btn back-btn" onclick="showMenu()">← Back to Menu</button>
+        <div class="container">
+            <div class="header">
+                <h1>🧱 Breakout</h1>
+                <div class="score">Score: <span id="breakoutScore">0</span> | Lives: <span id="breakoutLives">3</span></div>
+            </div>
+            <div class="game-area">
+                <canvas id="breakoutCanvas" width="480" height="320"></canvas>
+                <div class="controls">
+                    <p>Use mouse to move paddle</p>
+                    <button class="btn" onclick="startBreakout()">Start Game</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Flappy Bird -->
+    <div id="flappy" class="page">
+        <button class="btn back-btn" onclick="showMenu()">← Back to Menu</button>
+        <div class="container">
+            <div class="header">
+                <h1>🐦 Flappy Bird</h1>
+                <div class="score">Score: <span id="flappyScore">0</span></div>
+            </div>
+            <div class="game-area">
+                <canvas id="flappyCanvas" width="400" height="600"></canvas>
+                <div class="controls">
+                    <p>Click or press Space to flap</p>
+                    <button class="btn" onclick="startFlappy()">Start Game</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2048 -->
+    <div id="2048" class="page">
+        <button class="btn back-btn" onclick="showMenu()">← Back to Menu</button>
+        <div class="container">
+            <div class="header">
+                <h1>🔢 2048</h1>
+                <div class="score">Score: <span id="score2048">0</span></div>
+            </div>
+            <div class="game-area">
+                <div class="game-2048" id="game2048"></div>
+                <div class="controls">
+                    <p>Use arrow keys to move tiles</p>
+                    <button class="btn" onclick="start2048()">New Game</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Whack-a-Mole -->
+    <div id="whack" class="page">
+        <button class="btn back-btn" onclick="showMenu()">← Back to Menu</button>
+        <div class="container">
+            <div class="header">
+                <h1>🔨 Whack-a-Mole</h1>
+                <div class="score">Score: <span id="whackScore">0</span> | Time: <span id="whackTime">30</span>s</div>
+            </div>
+            <div class="game-area">
+                <div class="mole-board">
+                    <div class="mole-hole" onclick="whackMole(0)">
+                        <div class="mole"></div>
+                    </div>
+                    <div class="mole-hole" onclick="whackMole(1)">
+                        <div class="mole"></div>
+                    </div>
+                    <div class="mole-hole" onclick="whackMole(2)">
+                        <div class="mole"></div>
+                    </div>
+                    <div class="mole-hole" onclick="whackMole(3)">
+                        <div class="mole"></div>
+                    </div>
+                    <div class="mole-hole" onclick="whackMole(4)">
+                        <div class="mole"></div>
+                    </div>
+                    <div class="mole-hole" onclick="whackMole(5)">
+                        <div class="mole"></div>
+                    </div>
+                    <div class="mole-hole" onclick="whackMole(6)">
+                        <div class="mole"></div>
+                    </div>
+                    <div class="mole-hole" onclick="whackMole(7)">
+                        <div class="mole"></div>
+                    </div>
+                    <div class="mole-hole" onclick="whackMole(8)">
+                        <div class="mole"></div>
+                    </div>
+                </div>
+                <div class="controls">
+                    <button class="btn" onclick="startWhack()">Start Game</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Navigation
+        function showMenu() {
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            document.getElementById('menu').classList.add('active');
+        }
+
+        function showGame(gameId) {
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            document.getElementById(gameId).classList.add('active');
+        }
+
+        // Snake Game
+        let snakeGame = {
+            canvas: null,
+            ctx: null,
+            snake: [{x: 200, y: 200}],
+            food: {x: 0, y: 0},
+            dx: 20,
+            dy: 0,
+            score: 0,
+            running: false
+        };
+
+        function startSnake() {
+            snakeGame.canvas = document.getElementById('snakeCanvas');
+            snakeGame.ctx = snakeGame.canvas.getContext('2d');
+            snakeGame.snake = [{x: 200, y: 200}];
+            snakeGame.dx = 20;
+            snakeGame.dy = 0;
+            snakeGame.score = 0;
+            snakeGame.running = true;
+            
+            generateFood();
+            document.addEventListener('keydown', changeDirection);
+            gameLoop();
+        }
+
+        function gameLoop() {
+            if (!snakeGame.running) return;
+            
+            setTimeout(() => {
+                clearCanvas();
+                moveSnake();
+                drawSnake();
+                drawFood();
+                gameLoop();
+            }, 100);
+        }
+
+        function clearCanvas() {
+            snakeGame.ctx.fillStyle = 'rgba(0,0,0,0.3)';
+            snakeGame.ctx.fillRect(0, 0, snakeGame.canvas.width, snakeGame.canvas.height);
+        }
+
+        function moveSnake() {
+            const head = {x: snakeGame.snake[0].x + snakeGame.dx, y: snakeGame.snake[0].y + snakeGame.dy};
+            
+            if (head.x < 0 || head.x >= 400 || head.y < 0 || head.y >= 400 || 
+                snakeGame.snake.some(segment => segment.x === head.x && segment.y === head.y)) {
+                snakeGame.running = false;
+                alert('Game Over! Score: ' + snakeGame.score);
+                return;
+            }
+            
+            snakeGame.snake.unshift(head);
+            
+            if (head.x === snakeGame.food.x && head.y === snakeGame.food.y) {
+                snakeGame.score += 10;
+                document.getElementById('snakeScore').textContent = snakeGame.score;
+                generateFood();
+            } else {
+                snakeGame.snake.pop();
+            }
+        }
+
+        function drawSnake() {
+            snakeGame.ctx.fillStyle = '#00ff00';
+            snakeGame.snake.forEach(segment => {
+                snakeGame.ctx.fillRect(segment.x, segment.y, 18, 18);
+            });
+        }
+
+        function drawFood() {
+            snakeGame.ctx.fillStyle = '#ff0000';
+            snakeGame.ctx.fillRect(snakeGame.food.x, snakeGame.food.y, 18, 18);
+        }
+
+        function generateFood() {
+            snakeGame.food.x = Math.floor(Math.random() * 20) * 20;
+            snakeGame.food.y = Math.floor(Math.random() * 20) * 20;
+        }
+
+        function changeDirection(event) {
+            const keyPressed = event.keyCode;
+            const goingUp = snakeGame.dy === -20;
+            const goingDown = snakeGame.dy === 20;
+            const goingRight = snakeGame.dx === 20;
+            const goingLeft = snakeGame.dx === -20;
+            
+            if (keyPressed === 37 && !goingRight) { snakeGame.dx = -20; snakeGame.dy = 0; }
+            if (keyPressed === 38 && !goingDown) { snakeGame.dx = 0; snakeGame.dy = -20; }
+            if (keyPressed === 39 && !goingLeft) { snakeGame.dx = 20; snakeGame.dy = 0; }
+            if (keyPressed === 40 && !goingUp) { snakeGame.dx = 0; snakeGame.dy = 20; }
+        }
+
+        // Tic Tac Toe
+        let ticTacToe = {
+            board: Array(9).fill(''),
+            currentPlayer: 'X',
+            gameActive: true
+        };
+
+        function ticMove(index) {
+            if (ticTacToe.board[index] !== '' || !ticTacToe.gameActive || ticTacToe.currentPlayer !== 'X') return;
+            
+            ticTacToe.board[index] = 'X';
+            document.querySelectorAll('.tic-cell')[index].textContent = 'X';
+            
+            if (checkWinner()) return;
+            
+            ticTacToe.currentPlayer = 'O';
+            setTimeout(computerMove, 500);
+        }
+
+        function computerMove() {
+            const emptyCells = ticTacToe.board.map((cell, index) => cell === '' ? index : null).filter(val => val !== null);
+            if (emptyCells.length === 0) return;
+            
+            const randomIndex = emptyCells[Math.floor(Math.random() * emptyCells.length)];
+            ticTacToe.board[randomIndex] = 'O';
+            document.querySelectorAll('.tic-cell')[randomIndex].textContent = 'O';
+            
+            checkWinner();
+            ticTacToe.currentPlayer = 'X';
+        }
+
+        function checkWinner() {
+            const winPatterns = [
+                [0,1,2], [3,4,5], [6,7,8],
+                [0,3,6], [1,4,7], [2,5,8],
+                [0,4,8], [2,4,6]
+            ];
+            
+            for (let pattern of winPatterns) {
+                const [a, b, c] = pattern;
+                if (ticTacToe.board[a] && ticTacToe.board[a] === ticTacToe.board[b] && ticTacToe.board[a] === ticTacToe.board[c]) {
+                    ticTacToe.gameActive = false;
+                    document.getElementById('ticStatus').textContent = `${ticTacToe.board[a]} wins!`;
+                    return true;
+                }
+            }
+            
+            if (!ticTacToe.board.includes('')) {
+                ticTacToe.gameActive = false;
+                document.getElementById('ticStatus').textContent = "It's a tie!";
+                return true;
+            }
+            
+            return false;
+        }
+
+        function resetTicTacToe() {
+            ticTacToe.board = Array(9).fill('');
+            ticTacToe.currentPlayer = 'X';
+            ticTacToe.gameActive = true;
+            document.querySelectorAll('.tic-cell').forEach(cell => cell.textContent = '');
+            document.getElementById('ticStatus').textContent = 'Your turn! Click a cell.';
+        }
+
+        // Memory Game
+        let memoryGame = {
+            cards: ['🎈', '🎈', '🎯', '🎯', '🎪', '🎪', '🎨', '🎨', '🎭', '🎭', '🎪', '🎪', '🎨', '🎨', '🎭', '🎭'],
+            flippedCards: [],
+            matchedPairs: 0,
+            moves: 0
+        };
+
+        function startMemory() {
+            memoryGame.cards = ['🎈', '🎈', '🎯', '🎯', '🎪', '🎪', '🎨', '🎨', '🎭', '🎭', '🎮', '🎮', '🎲', '🎲', '🎸', '🎸'];
+            memoryGame.flippedCards = [];
+            memoryGame.matchedPairs = 0;
+            memoryGame.moves = 0;
+            
+            // Shuffle cards
+            for (let i = memoryGame.cards.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [memoryGame.cards[i], memoryGame.cards[j]] = [memoryGame.cards[j], memoryGame.cards[i]];
+            }
+            
+            const board = document.getElementById('memoryBoard');
+            board.innerHTML = '';
+            
+            memoryGame.cards.forEach((card, index) => {
+                const cardElement = document.createElement('button');
+                cardElement.className = 'memory-card';
+                cardElement.onclick = () => flipCard(index);
+                board.appendChild(cardElement);
+            });
+            
+            updateMemoryScore();
+        }
+
+        function flipCard(index) {
+            if (memoryGame.flippedCards.length >= 2) return;
+            
+            const cardElement = document.querySelectorAll('.memory-card')[index];
+            if (cardElement.classList.contains('flipped')) return;
+            
+            cardElement.textContent = memoryGame.cards[index];
+            cardElement.classList.add('flipped');
+            memoryGame.flippedCards.push(index);
+            
+            if (memoryGame.flippedCards.length === 2) {
+                memoryGame.moves++;
+                updateMemoryScore();
+                
+                setTimeout(() => {
+                    const [first, second] = memoryGame.flippedCards;
+                    if (memoryGame.cards[first] === memoryGame.cards[second]) {
+                        memoryGame.matchedPairs++;
+                        if (memoryGame.matchedPairs === 8) {
+                            alert(`Congratulations! You won in ${memoryGame.moves} moves!`);
+                        }
+                    } else {
+                        document.querySelectorAll('.memory-card')[first].textContent = '';
+                        document.querySelectorAll('.memory-card')[first].classList.remove('flipped');
+                        document.querySelectorAll('.memory-card')[second].textContent = '';
+                        document.querySelectorAll('.memory-card')[second].classList.remove('flipped');
+                    }
+                    memoryGame.flippedCards = [];
+                    updateMemoryScore();
+                }, 1000);
+            }
+        }
+
+        function updateMemoryScore() {
+            document.getElementById('memoryMoves').textContent = memoryGame.moves;
+            document.getElementById('memoryPairs').textContent = memoryGame.matchedPairs;
+        }
+
+        // Rock Paper Scissors
+        let rpsGame = {
+            playerScore: 0,
+            computerScore: 0
+        };
+
+        function playRPS(playerChoice) {
+            const choices = ['rock', 'paper', 'scissors'];
+            const computerChoice = choices[Math.floor(Math.random() * 3)];
+            
+            let result = '';
+            if (playerChoice === computerChoice) {
+                result = `Tie! Both chose ${playerChoice}`;
+            } else if (
+                (playerChoice === 'rock' && computerChoice === 'scissors') ||
+                (playerChoice === 'paper' && computerChoice === 'rock') ||
+                (playerChoice === 'scissors' && computerChoice === 'paper')
+            ) {
+                result = `You win! ${playerChoice} beats ${computerChoice}`;
+                rpsGame.playerScore++;
+            } else {
+                result = `Computer wins! ${computerChoice} beats ${playerChoice}`;
+                rpsGame.computerScore++;
+            }
+            
+            document.getElementById('rpsResult').textContent = result;
+            document.getElementById('playerScore').textContent = rpsGame.playerScore;
+            document.getElementById('computerScore').textContent = rpsGame.computerScore;
+        }
+
+        function resetRPS() {
+            rpsGame.playerScore = 0;
+            rpsGame.computerScore = 0;
+            document.getElementById('playerScore').textContent = 0;
+            document.getElementById('computerScore').textContent = 0;
+            document.getElementById('rpsResult').textContent = 'Choose your move!';
+        }
+
+        // Guess the Number
+        let guessGame = {
+            targetNumber: 0,
+            attempts: 0
+        };
+
+        function newGuessGame() {
+            guessGame.targetNumber = Math.floor(Math.random() * 100) + 1;
+            guessGame.attempts = 0;
+            document.getElementById('guessAttempts').textContent = 0;
+            document.getElementById('guessResult').textContent = '';
+            document.getElementById('guessInput').value = '';
+        }
+
+        function makeGuess() {
+            const guess = parseInt(document.getElementById('guessInput').value);
+            if (isNaN(guess) || guess < 1 || guess > 100) {
+                document.getElementById('guessResult').textContent = 'Please enter a number between 1 and 100';
+                return;
+            }
+            
+            guessGame.attempts++;
+            document.getElementById('guessAttempts').textContent = guessGame.attempts;
+            
+            if (guess === guessGame.targetNumber) {
+                document.getElementById('guessResult').textContent = `🎉 Correct! You guessed it in ${guessGame.attempts} attempts!`;
+            } else if (guess < guessGame.targetNumber) {
+                document.getElementById('guessResult').textContent = '📈 Too low! Try higher.';
+            } else {
+                document.getElementById('guessResult').textContent = '📉 Too high! Try lower.';
+            }
+            
+            document.getElementById('guessInput').value = '';
+        }
+
+        // Simon Says
+        let simonGame = {
+            sequence: [],
+            playerSequence: [],
+            level: 0,
+            playing: false,
+            colors: ['simon-red', 'simon-blue', 'simon-green', 'simon-yellow']
+        };
+
+        function startSimon() {
+            simonGame.sequence = [];
+            simonGame.playerSequence = [];
+            simonGame.level = 0;
+            simonGame.playing = true;
+            document.getElementById('simonLevel').textContent = 0;
+            document.getElementById('simonStatus').textContent = 'Watch the sequence...';
+            nextLevel();
+        }
+
+        function nextLevel() {
+            simonGame.level++;
+            simonGame.playerSequence = [];
+            document.getElementById('simonLevel').textContent = simonGame.level;
+            
+            const randomColor = Math.floor(Math.random() * 4);
+            simonGame.sequence.push(randomColor);
+            
+            playSequence();
+        }
+
+        function playSequence() {
+            let i = 0;
+            const interval = setInterval(() => {
+                if (i >= simonGame.sequence.length) {
+                    clearInterval(interval);
+                    document.getElementById('simonStatus').textContent = 'Your turn! Repeat the sequence.';
+                    return;
+                }
+                
+                const colorIndex = simonGame.sequence[i];
+                const button = document.querySelectorAll('.simon-btn')[colorIndex];
+                button.classList.add('active');
+                
+                setTimeout(() => {
+                    button.classList.remove('active');
+                }, 300);
+                
+                i++;
+            }, 600);
+        }
+
+        function simonClick(colorIndex) {
+            if (!simonGame.playing) return;
+            
+            const button = document.querySelectorAll('.simon-btn')[colorIndex];
+            button.classList.add('active');
+            setTimeout(() => button.classList.remove('active'), 200);
+            
+            simonGame.playerSequence.push(colorIndex);
+            
+            const currentIndex = simonGame.playerSequence.length - 1;
+            if (simonGame.playerSequence[currentIndex] !== simonGame.sequence[currentIndex]) {
+                document.getElementById('simonStatus').textContent = `Game Over! You reached level ${simonGame.level}`;
+                simonGame.playing = false;
+                return;
+            }
+            
+            if (simonGame.playerSequence.length === simonGame.sequence.length) {
+                document.getElementById('simonStatus').textContent = 'Correct! Next level...';
+                setTimeout(nextLevel, 1000);
+            }
+        }
+
+        // Breakout Game
+        let breakoutGame = {
+            canvas: null,
+            ctx: null,
+            ball: {x: 240, y: 160, dx: 2, dy: -2, radius: 8},
+            paddle: {x: 200, y: 300, width: 80, height: 10},
+            bricks: [],
+            score: 0,
+            lives: 3,
+            running: false
+        };
+
+        function startBreakout() {
+            breakoutGame.canvas = document.getElementById('breakoutCanvas');
+            breakoutGame.ctx = breakoutGame.canvas.getContext('2d');
+            breakoutGame.ball = {x: 240, y: 160, dx: 2, dy: -2, radius: 8};
+            breakoutGame.paddle = {x: 200, y: 300, width: 80, height: 10};
+            breakoutGame.score = 0;
+            breakoutGame.lives = 3;
+            breakoutGame.running = true;
+            
+            // Initialize bricks
+            breakoutGame.bricks = [];
+            for (let r = 0; r < 5; r++) {
+                for (let c = 0; c < 8; c++) {
+                    breakoutGame.bricks.push({
+                        x: c * 60 + 30,
+                        y: r * 20 + 30,
+                        width: 50,
+                        height: 15,
+                        visible: true
+                    });
+                }
+            }
+            
+            breakoutGame.canvas.addEventListener('mousemove', (e) => {
+                const rect = breakoutGame.canvas.getBoundingClientRect();
+                breakoutGame.paddle.x = e.clientX - rect.left - breakoutGame.paddle.width / 2;
+            });
+            
+            breakoutLoop();
+        }
+
+        function breakoutLoop() {
+            if (!breakoutGame.running) return;
+            
+            // Clear canvas
+            breakoutGame.ctx.clearRect(0, 0, breakoutGame.canvas.width, breakoutGame.canvas.height);
+            
+            // Move ball
+            breakoutGame.ball.x += breakoutGame.ball.dx;
+            breakoutGame.ball.y += breakoutGame.ball.dy;
+            
+            // Ball collision with walls
+            if (breakoutGame.ball.x + breakoutGame.ball.radius > breakoutGame.canvas.width || 
+                breakoutGame.ball.x - breakoutGame.ball.radius < 0) {
+                breakoutGame.ball.dx = -breakoutGame.ball.dx;
+            }
+            
+            if (breakoutGame.ball.y - breakoutGame.ball.radius < 0) {
+                breakoutGame.ball.dy = -breakoutGame.ball.dy;
+            }
+            
+            // Ball collision with paddle
+            if (breakoutGame.ball.y + breakoutGame.ball.radius > breakoutGame.paddle.y &&
+                breakoutGame.ball.x > breakoutGame.paddle.x &&
+                breakoutGame.ball.x < breakoutGame.paddle.x + breakoutGame.paddle.width) {
+                breakoutGame.ball.dy = -breakoutGame.ball.dy;
+            }
+            
+            // Ball falls below paddle
+            if (breakoutGame.ball.y > breakoutGame.canvas.height) {
+                breakoutGame.lives--;
+                document.getElementById('breakoutLives').textContent = breakoutGame.lives;
+                if (breakoutGame.lives <= 0) {
+                    breakoutGame.running = false;
+                    alert('Game Over! Score: ' + breakoutGame.score);
+                    return;
+                }
+                breakoutGame.ball = {x: 240, y: 160, dx: 2, dy: -2, radius: 8};
+            }
+            
+            // Ball collision with bricks
+            breakoutGame.bricks.forEach(brick => {
+                if (brick.visible &&
+                    breakoutGame.ball.x > brick.x &&
+                    breakoutGame.ball.x < brick.x + brick.width &&
+                    breakoutGame.ball.y > brick.y &&
+                    breakoutGame.ball.y < brick.y + brick.height) {
+                    brick.visible = false;
+                    breakoutGame.ball.dy = -breakoutGame.ball.dy;
+                    breakoutGame.score += 10;
+                    document.getElementById('breakoutScore').textContent = breakoutGame.score;
+                }
+            });
+            
+            // Draw ball
+            breakoutGame.ctx.beginPath();
+            breakoutGame.ctx.arc(breakoutGame.ball.x, breakoutGame.ball.y, breakoutGame.ball.radius, 0, Math.PI * 2);
+            breakoutGame.ctx.fillStyle = '#fff';
+            breakoutGame.ctx.fill();
+            breakoutGame.ctx.closePath();
+            
+            // Draw paddle
+            breakoutGame.ctx.fillStyle = '#fff';
+            breakoutGame.ctx.fillRect(breakoutGame.paddle.x, breakoutGame.paddle.y, breakoutGame.paddle.width, breakoutGame.paddle.height);
+            
+            // Draw bricks
+            breakoutGame.bricks.forEach(brick => {
+                if (brick.visible) {
+                    breakoutGame.ctx.fillStyle = '#ff6b6b';
+                    breakoutGame.ctx.fillRect(brick.x, brick.y, brick.width, brick.height);
+                }
+            });
+            
+            // Check win condition
+            if (breakoutGame.bricks.every(brick => !brick.visible)) {
+                breakoutGame.running = false;
+                alert('You Win! Score: ' + breakoutGame.score);
+                return;
+            }
+            
+            requestAnimationFrame(breakoutLoop);
+        }
+
+        // Flappy Bird
+        let flappyGame = {
+            canvas: null,
+            ctx: null,
+            bird: {x: 50, y: 300, velocity: 0, gravity: 0.5, jump: -8},
+            pipes: [],
+            score: 0,
+            running: false
+        };
+
+        function startFlappy() {
+            flappyGame.canvas = document.getElementById('flappyCanvas');
+            flappyGame.ctx = flappyGame.canvas.getContext('2d');
+            flappyGame.bird = {x: 50, y: 300, velocity: 0, gravity: 0.5, jump: -8};
+            flappyGame.pipes = [];
+            flappyGame.score = 0;
+            flappyGame.running = true;
+            
+            document.getElementById('flappyScore').textContent = 0;
+            
+            flappyGame.canvas.addEventListener('click', flap);
+            document.addEventListener('keydown', (e) => {
+                if (e.code === 'Space') {
+                    e.preventDefault();
+                    flap();
+                }
+            });
+            
+            // Generate initial pipes
+            for (let i = 0; i < 3; i++) {
+                generatePipe(400 + i * 200);
+            }
+            
+            flappyLoop();
+        }
+
+        function flap() {
+            if (flappyGame.running) {
+                flappyGame.bird.velocity = flappyGame.bird.jump;
+            }
+        }
+
+        function generatePipe(x) {
+            const gap = 150;
+            const minHeight = 50;
+            const maxHeight = flappyGame.canvas.height - gap - minHeight;
+            const topHeight = Math.random() * (maxHeight - minHeight) + minHeight;
+            
+            flappyGame.pipes.push({
+                x: x,
+                topHeight: topHeight,
+                bottomY: topHeight + gap,
+                width: 50,
+                passed: false
+            });
+        }
+
+        function flappyLoop() {
+            if (!flappyGame.running) return;
+            
+            // Clear canvas
+            flappyGame.ctx.clearRect(0, 0, flappyGame.canvas.width, flappyGame.canvas.height);
+            
+            // Update bird
+            flappyGame.bird.velocity += flappyGame.bird.gravity;
+            flappyGame.bird.y += flappyGame.bird.velocity;
+            
+            // Check bird bounds
+            if (flappyGame.bird.y < 0 || flappyGame.bird.y > flappyGame.canvas.height - 20) {
+                flappyGame.running = false;
+                alert('Game Over! Score: ' + flappyGame.score);
+                return;
+            }
+            
+            // Update pipes
+            flappyGame.pipes.forEach((pipe, index) => {
+                pipe.x -= 2;
+                
+                // Check collision
+                if (flappyGame.bird.x + 20 > pipe.x && flappyGame.bird.x < pipe.x + pipe.width) {
+                    if (flappyGame.bird.y < pipe.topHeight || flappyGame.bird.y + 20 > pipe.bottomY) {
+                        flappyGame.running = false;
+                        alert('Game Over! Score: ' + flappyGame.score);
+                        return;
+                    }
+                }
+                
+                // Score
+                if (!pipe.passed && flappyGame.bird.x > pipe.x + pipe.width) {
+                    pipe.passed = true;
+                    flappyGame.score++;
+                    document.getElementById('flappyScore').textContent = flappyGame.score;
+                }
+                
+                // Remove old pipes and add new ones
+                if (pipe.x + pipe.width < 0) {
+                    flappyGame.pipes.splice(index, 1);
+                    generatePipe(flappyGame.canvas.width);
+                }
+            });
+            
+            // Draw bird
+            flappyGame.ctx.fillStyle = '#ffeb3b';
+            flappyGame.ctx.fillRect(flappyGame.bird.x, flappyGame.bird.y, 20, 20);
+            
+            // Draw pipes
+            flappyGame.ctx.fillStyle = '#4caf50';
+            flappyGame.pipes.forEach(pipe => {
+                // Top pipe
+                flappyGame.ctx.fillRect(pipe.x, 0, pipe.width, pipe.topHeight);
+                // Bottom pipe
+                flappyGame.ctx.fillRect(pipe.x, pipe.bottomY, pipe.width, flappyGame.canvas.height - pipe.bottomY);
+            });
+            
+            requestAnimationFrame(flappyLoop);
+        }
+
+        // 2048 Game
+        let game2048 = {
+            board: [],
+            score: 0,
+            size: 4
+        };
+
+        function start2048() {
+            game2048.board = Array(16).fill(0);
+            game2048.score = 0;
+            document.getElementById('score2048').textContent = 0;
+            
+            addRandomTile();
+            addRandomTile();
+            render2048();
+            
+            document.addEventListener('keydown', handle2048Input);
+        }
+
+        function addRandomTile() {
+            const emptyCells = [];
+            for (let i = 0; i < 16; i++) {
+                if (game2048.board[i] === 0) emptyCells.push(i);
+            }
+            
+            if (emptyCells.length > 0) {
+                const randomIndex = emptyCells[Math.floor(Math.random() * emptyCells.length)];
+                game2048.board[randomIndex] = Math.random() < 0.9 ? 2 : 4;
+            }
+        }
+
+        function render2048() {
+            const container = document.getElementById('game2048');
+            container.innerHTML = '';
+            
+            for (let i = 0; i < 16; i++) {
+                const tile = document.createElement('div');
+                tile.className = 'tile-2048';
+                tile.textContent = game2048.board[i] || '';
+                
+                if (game2048.board[i]) {
+                    tile.style.background = getTileColor(game2048.board[i]);
+                    tile.style.color = game2048.board[i] <= 4 ? '#776e65' : '#f9f6f2';
+                }
+                
+                container.appendChild(tile);
+            }
+        }
+
+        function getTileColor(value) {
+            const colors = {
+                2: '#eee4da', 4: '#ede0c8', 8: '#f2b179', 16: '#f59563',
+                32: '#f67c5f', 64: '#f65e3b', 128: '#edcf72', 256: '#edcc61',
+                512: '#edc850', 1024: '#edc53f', 2048: '#edc22e'
+            };
+            return colors[value] || '#3c3a32';
+        }
+
+        function handle2048Input(e) {
+            let moved = false;
+            const oldBoard = [...game2048.board];
+            
+            switch(e.key) {
+                case 'ArrowLeft':
+                    moved = moveLeft();
+                    break;
+                case 'ArrowRight':
+                    moved = moveRight();
+                    break;
+                case 'ArrowUp':
+                    moved = moveUp();
+                    break;
+                case 'ArrowDown':
+                    moved = moveDown();
+                    break;
+            }
+            
+            if (moved) {
+                addRandomTile();
+                render2048();
+                document.getElementById('score2048').textContent = game2048.score;
+                
+                if (game2048.board.includes(2048)) {
+                    alert('You Win! You reached 2048!');
+                }
+            }
+        }
+
+        function moveLeft() {
+            let moved = false;
+            for (let row = 0; row < 4; row++) {
+                const rowData = [];
+                for (let col = 0; col < 4; col++) {
+                    rowData.push(game2048.board[row * 4 + col]);
+                }
+                
+                const newRow = slideArray(rowData);
+                for (let col = 0; col < 4; col++) {
+                    if (game2048.board[row * 4 + col] !== newRow[col]) {
+                        moved = true;
+                    }
+                    game2048.board[row * 4 + col] = newRow[col];
+                }
+            }
+            return moved;
+        }
+
+        function moveRight() {
+            let moved = false;
+            for (let row = 0; row < 4; row++) {
+                const rowData = [];
+                for (let col = 3; col >= 0; col--) {
+                    rowData.push(game2048.board[row * 4 + col]);
+                }
+                
+                const newRow = slideArray(rowData);
+                for (let col = 0; col < 4; col++) {
+                    if (game2048.board[row * 4 + (3 - col)] !== newRow[col]) {
+                        moved = true;
+                    }
+                    game2048.board[row * 4 + (3 - col)] = newRow[col];
+                }
+            }
+            return moved;
+        }
+
+        function moveUp() {
+            let moved = false;
+            for (let col = 0; col < 4; col++) {
+                const colData = [];
+                for (let row = 0; row < 4; row++) {
+                    colData.push(game2048.board[row * 4 + col]);
+                }
+                
+                const newCol = slideArray(colData);
+                for (let row = 0; row < 4; row++) {
+                    if (game2048.board[row * 4 + col] !== newCol[row]) {
+                        moved = true;
+                    }
+                    game2048.board[row * 4 + col] = newCol[row];
+                }
+            }
+            return moved;
+        }
+
+        function moveDown() {
+            let moved = false;
+            for (let col = 0; col < 4; col++) {
+                const colData = [];
+                for (let row = 3; row >= 0; row--) {
+                    colData.push(game2048.board[row * 4 + col]);
+                }
+                
+                const newCol = slideArray(colData);
+                for (let row = 0; row < 4; row++) {
+                    if (game2048.board[(3 - row) * 4 + col] !== newCol[row]) {
+                        moved = true;
+                    }
+                    game2048.board[(3 - row) * 4 + col] = newCol[row];
+                }
+            }
+            return moved;
+        }
+
+        function slideArray(arr) {
+            const filtered = arr.filter(val => val !== 0);
+            const missing = 4 - filtered.length;
+            const zeros = Array(missing).fill(0);
+            
+            // Merge tiles
+            for (let i = 0; i < filtered.length - 1; i++) {
+                if (filtered[i] === filtered[i + 1]) {
+                    filtered[i] *= 2;
+                    game2048.score += filtered[i];
+                    filtered[i + 1] = 0;
+                }
+            }
+            
+            const merged = filtered.filter(val => val !== 0);
+            const finalZeros = Array(4 - merged.length).fill(0);
+            
+            return merged.concat(finalZeros);
+        }
+
+        // Whack-a-Mole
+        let whackGame = {
+            score: 0,
+            timeLeft: 30,
+            moles: Array(9).fill(false),
+            gameInterval: null,
+            timeInterval: null,
+            running: false
+        };
+
+        function startWhack() {
+            whackGame.score = 0;
+            whackGame.timeLeft = 30;
+            whackGame.moles = Array(9).fill(false);
+            whackGame.running = true;
+            
+            document.getElementById('whackScore').textContent = 0;
+            document.getElementById('whackTime').textContent = 30;
+            
+            // Hide all moles
+            document.querySelectorAll('.mole').forEach(mole => {
+                mole.classList.remove('show');
+            });
+            
+            // Start game intervals
+            whackGame.gameInterval = setInterval(showRandomMole, 800);
+            whackGame.timeInterval = setInterval(() => {
+                whackGame.timeLeft--;
+                document.getElementById('whackTime').textContent = whackGame.timeLeft;
+                
+                if (whackGame.timeLeft <= 0) {
+                    endWhackGame();
+                }
+            }, 1000);
+        }
+
+        function showRandomMole() {
+            if (!whackGame.running) return;
+            
+            // Hide all moles
+            document.querySelectorAll('.mole').forEach((mole, index) => {
+                mole.classList.remove('show');
+                whackGame.moles[index] = false;
+            });
+            
+            // Show random mole
+            const randomIndex = Math.floor(Math.random() * 9);
+            const mole = document.querySelectorAll('.mole')[randomIndex];
+            mole.classList.add('show');
+            whackGame.moles[randomIndex] = true;
+            
+            // Hide mole after 600ms
+            setTimeout(() => {
+                mole.classList.remove('show');
+                whackGame.moles[randomIndex] = false;
+            }, 600);
+        }
+
+        function whackMole(index) {
+            if (!whackGame.running || !whackGame.moles[index]) return;
+            
+            whackGame.score++;
+            document.getElementById('whackScore').textContent = whackGame.score;
+            
+            const mole = document.querySelectorAll('.mole')[index];
+            mole.classList.remove('show');
+            whackGame.moles[index] = false;
+        }
+
+        function endWhackGame() {
+            whackGame.running = false;
+            clearInterval(whackGame.gameInterval);
+            clearInterval(whackGame.timeInterval);
+            
+            document.querySelectorAll('.mole').forEach(mole => {
+                mole.classList.remove('show');
+            });
+            
+            alert(`Game Over! You whacked ${whackGame.score} moles!`);
+        }
+
+        // Initialize games when page loads
+        window.onload = function() {
+            newGuessGame();
+            resetTicTacToe();
+            startMemory();
+        };
+    </script>
+</body>
+</html>
